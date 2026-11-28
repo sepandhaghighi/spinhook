@@ -1,8 +1,37 @@
 const SPINHOOK_VERSION = "v0.4";
+
 let currentScore = 0;
 let currentUsername = "";
 let playStartTime = null;
 let pauseStartTime = null;
+
+const GAME_CONFIG = {
+    PLAYER_SPEED: 700,
+
+    INITIAL_ORBIT_RADIUS: 65,
+    INITIAL_ORBIT_SPEED: 3.2,
+    TARGET_ORBIT_RADIUS: 80,
+
+    INITIAL_ORBIT_Y_OFFSET: 150,
+
+    ORBIT_MIN_X: 150,
+    ORBIT_VERTICAL_MIN: 180,
+    ORBIT_VERTICAL_MAX: 270,
+
+    ORBIT_RADIUS_MIN: 45,
+    ORBIT_RADIUS_MAX: 90,
+    ORBIT_RADIUS_DIFFICULTY_REDUCTION: 35,
+
+    BASE_ORBIT_ROTATION_SPEED: 3.2,
+    ORBIT_ROTATION_SPEED_INCREMENT: 2.8,
+
+    MAX_DIFFICULTY_SCORE: 25,
+
+    ORBIT_ATTACH_TOLERANCE: 8,
+    FLIGHT_BOUNDS_MARGIN: 100,
+
+    CAMERA_VERTICAL_OFFSET: 120
+};
 
 const DOM = {
     playButton: document.getElementById("play-btn"),
