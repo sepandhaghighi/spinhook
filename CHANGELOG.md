@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- `prepareGameEntities` method updated
+- `flightLoop` method updated
+- `handleUserAction` method updated
+- `generateNextOrbit` method updated
+- `attachToOrbit` method updated
 ## [0.4] - 2026-11-18
 ### Added
 - Sound button

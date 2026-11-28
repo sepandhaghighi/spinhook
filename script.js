@@ -1,8 +1,37 @@
 const SPINHOOK_VERSION = "v0.4";
+
 let currentScore = 0;
 let currentUsername = "";
 let playStartTime = null;
 let pauseStartTime = null;
+
+const GAME_CONFIG = {
+    PLAYER_SPEED: 700,
+
+    INITIAL_ORBIT_RADIUS: 65,
+    INITIAL_ORBIT_SPEED: 3.2,
+    TARGET_ORBIT_RADIUS: 80,
+
+    INITIAL_ORBIT_Y_OFFSET: 150,
+
+    ORBIT_MIN_X: 150,
+    ORBIT_VERTICAL_MIN: 180,
+    ORBIT_VERTICAL_MAX: 270,
+
+    ORBIT_RADIUS_MIN: 45,
+    ORBIT_RADIUS_MAX: 90,
+    ORBIT_RADIUS_DIFFICULTY_REDUCTION: 35,
+
+    BASE_ORBIT_ROTATION_SPEED: 3.2,
+    ORBIT_ROTATION_SPEED_INCREMENT: 2.8,
+
+    MAX_DIFFICULTY_SCORE: 25,
+
+    ORBIT_ATTACH_TOLERANCE: 8,
+    FLIGHT_BOUNDS_MARGIN: 100,
+
+    CAMERA_VERTICAL_OFFSET: 120
+};
 
 const DOM = {
     playButton: document.getElementById("play-btn"),
@@ -315,16 +344,16 @@ class GameScene extends Phaser.Scene {
 
         this.currentOrbit = {
             x: width / 2,
-            y: height - 150,
-            radius: 65,
-            rotationSpeed: 3.2
+            y: height - GAME_CONFIG.INITIAL_ORBIT_Y_OFFSET,
+            radius: GAME_CONFIG.INITIAL_ORBIT_RADIUS,
+            rotationSpeed: GAME_CONFIG.INITIAL_ORBIT_SPEED
         };
 
         this.nextOrbit = {
             x: width / 2,
             y: height / 2,
-            radius: 80,
-            rotationSpeed: -3.2
+            radius: GAME_CONFIG.TARGET_ORBIT_RADIUS,
+            rotationSpeed: -GAME_CONFIG.INITIAL_ORBIT_SPEED
         };
 
         this.cameras.main.scrollY = 0;
@@ -360,17 +389,18 @@ class GameScene extends Phaser.Scene {
             this.nextOrbit.x,
             this.nextOrbit.y
         );
-        if (Math.abs(distanceToTarget - this.nextOrbit.radius) < 8) {
+
+        if (Math.abs(distanceToTarget - this.nextOrbit.radius) < GAME_CONFIG.ORBIT_ATTACH_TOLERANCE) {
             this.attachToOrbit();
         }
         const camMinY = this.cameras.main.scrollY;
         const camMaxY = camMinY + this.scale.height;
 
         if (
-            this.player.y < camMinY - 100 ||
-            this.player.y > camMaxY + 100 ||
-            this.player.x < -100 ||
-            this.player.x > this.scale.width + 100
+            this.player.y < camMinY - GAME_CONFIG.FLIGHT_BOUNDS_MARGIN ||
+            this.player.y > camMaxY + GAME_CONFIG.FLIGHT_BOUNDS_MARGIN ||
+            this.player.x < -GAME_CONFIG.FLIGHT_BOUNDS_MARGIN ||
+            this.player.x > this.scale.width + GAME_CONFIG.FLIGHT_BOUNDS_MARGIN
         ) {
             this.gameOver();
         }
@@ -382,7 +412,7 @@ class GameScene extends Phaser.Scene {
             const ty = Math.cos(this.playerAngle);
             const dirMultiplier = Math.sign(this.currentOrbit.rotationSpeed);
 
-            const speed = 700;
+            const speed = GAME_CONFIG.PLAYER_SPEED;
             this.launchVelocity.set(
                 tx * speed * dirMultiplier,
                 ty * speed * dirMultiplier
@@ -395,17 +425,17 @@ class GameScene extends Phaser.Scene {
 
     generateNextOrbit() {
 
-        const difficultyRatio = Math.min(this.score / 25, 1);
+        const difficultyRatio = Math.min(this.score / GAME_CONFIG.MAX_DIFFICULTY_SCORE, 1);
 
         return {
 
-            x: Phaser.Math.Between(150, this.scale.width - 150),
+            x: Phaser.Math.Between(GAME_CONFIG.ORBIT_MIN_X, this.scale.width - GAME_CONFIG.ORBIT_MIN_X),
 
-            y: this.currentOrbit.y - Phaser.Math.Between(180, 270),
+            y: this.currentOrbit.y - Phaser.Math.Between(GAME_CONFIG.ORBIT_VERTICAL_MIN, GAME_CONFIG.ORBIT_VERTICAL_MAX),
 
-            radius: Phaser.Math.Between(45, 90 - (35 * difficultyRatio)),
+            radius: Phaser.Math.Between(GAME_CONFIG.ORBIT_RADIUS_MIN, GAME_CONFIG.ORBIT_RADIUS_MAX - (GAME_CONFIG.ORBIT_RADIUS_DIFFICULTY_REDUCTION * difficultyRatio)),
 
-            rotationSpeed: (Math.random() > 0.5 ? 1 : -1) * (3.2 + (2.8 * difficultyRatio))
+            rotationSpeed: (Math.random() > 0.5 ? 1 : -1) * (GAME_CONFIG.BASE_ORBIT_ROTATION_SPEED + (GAME_CONFIG.ORBIT_ROTATION_SPEED_INCREMENT * difficultyRatio))
         };
     }
 
@@ -435,7 +465,7 @@ class GameScene extends Phaser.Scene {
         
         this.cameras.main.pan(
             this.scale.width / 2,
-            this.currentOrbit.y - 120,
+            this.currentOrbit.y - GAME_CONFIG.CAMERA_VERTICAL_OFFSET,
             450,
             'Cubic.easeOut'
         );
