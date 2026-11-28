@@ -482,7 +482,7 @@ class GameScene extends Phaser.Scene {
         
         this.cameras.main.pan(
             this.scale.width / 2,
-            this.currentOrbit.y - 120,
+            this.currentOrbit.y - GAME_CONFIG.CAMERA_VERTICAL_OFFSET,
             450,
             'Cubic.easeOut'
         );
