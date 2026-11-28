@@ -389,17 +389,19 @@ class GameScene extends Phaser.Scene {
             this.nextOrbit.x,
             this.nextOrbit.y
         );
-        if (Math.abs(distanceToTarget - this.nextOrbit.radius) < 8) {
+
+        if (Math.abs(distanceToTarget - this.nextOrbit.radius) < GAME_CONFIG.ORBIT_ATTACH_TOLERANCE) {
             this.attachToOrbit();
         }
+
         const camMinY = this.cameras.main.scrollY;
         const camMaxY = camMinY + this.scale.height;
 
         if (
-            this.player.y < camMinY - 100 ||
-            this.player.y > camMaxY + 100 ||
-            this.player.x < -100 ||
-            this.player.x > this.scale.width + 100
+            this.player.y < camMinY - GAME_CONFIG.FLIGHT_BOUNDS_MARGIN ||
+            this.player.y > camMaxY + GAME_CONFIG.FLIGHT_BOUNDS_MARGIN ||
+            this.player.x < -GAME_CONFIG.FLIGHT_BOUNDS_MARGIN ||
+            this.player.x > this.scale.width + GAME_CONFIG.FLIGHT_BOUNDS_MARGIN
         ) {
             this.gameOver();
         }
