@@ -413,7 +413,7 @@ class GameScene extends Phaser.Scene {
             const ty = Math.cos(this.playerAngle);
             const dirMultiplier = Math.sign(this.currentOrbit.rotationSpeed);
 
-            const speed = 700;
+            const speed = GAME_CONFIG.PLAYER_SPEED;
             this.launchVelocity.set(
                 tx * speed * dirMultiplier,
                 ty * speed * dirMultiplier
@@ -426,17 +426,33 @@ class GameScene extends Phaser.Scene {
 
     generateNextOrbit() {
 
-        const difficultyRatio = Math.min(this.score / 25, 1);
+        const difficultyRatio = Math.min(
+            this.score / GAME_CONFIG.MAX_DIFFICULTY_SCORE,
+            1
+        );
 
         return {
 
-            x: Phaser.Math.Between(150, this.scale.width - 150),
+            x: Phaser.Math.Between(
+                GAME_CONFIG.ORBIT_MIN_X,
+                this.scale.width - GAME_CONFIG.ORBIT_MIN_X
+            ),
 
-            y: this.currentOrbit.y - Phaser.Math.Between(180, 270),
+            y: this.currentOrbit.y - Phaser.Math.Between(
+                GAME_CONFIG.ORBIT_VERTICAL_MIN,
+                GAME_CONFIG.ORBIT_VERTICAL_MAX
+            ),
 
-            radius: Phaser.Math.Between(45, 90 - (35 * difficultyRatio)),
+            radius: Phaser.Math.Between(
+                GAME_CONFIG.ORBIT_RADIUS_MIN,
+                GAME_CONFIG.ORBIT_RADIUS_MAX -
+                (GAME_CONFIG.ORBIT_RADIUS_DIFFICULTY_REDUCTION * difficultyRatio)
+            ),
 
-            rotationSpeed: (Math.random() > 0.5 ? 1 : -1) * (3.2 + (2.8 * difficultyRatio))
+            rotationSpeed: (Math.random() > 0.5 ? 1 : -1) * (
+                GAME_CONFIG.BASE_ORBIT_ROTATION_SPEED +
+                (GAME_CONFIG.ORBIT_ROTATION_SPEED_INCREMENT * difficultyRatio)
+            )
         };
     }
 
