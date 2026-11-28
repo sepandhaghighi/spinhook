@@ -344,16 +344,16 @@ class GameScene extends Phaser.Scene {
 
         this.currentOrbit = {
             x: width / 2,
-            y: height - 150,
-            radius: 65,
-            rotationSpeed: 3.2
+            y: height - GAME_CONFIG.INITIAL_ORBIT_Y_OFFSET,
+            radius: GAME_CONFIG.INITIAL_ORBIT_RADIUS,
+            rotationSpeed: GAME_CONFIG.INITIAL_ORBIT_SPEED
         };
 
         this.nextOrbit = {
             x: width / 2,
             y: height / 2,
-            radius: 80,
-            rotationSpeed: -3.2
+            radius: GAME_CONFIG.TARGET_ORBIT_RADIUS,
+            rotationSpeed: -GAME_CONFIG.INITIAL_ORBIT_SPEED
         };
 
         this.cameras.main.scrollY = 0;
