@@ -393,7 +393,6 @@ class GameScene extends Phaser.Scene {
         if (Math.abs(distanceToTarget - this.nextOrbit.radius) < GAME_CONFIG.ORBIT_ATTACH_TOLERANCE) {
             this.attachToOrbit();
         }
-
         const camMinY = this.cameras.main.scrollY;
         const camMaxY = camMinY + this.scale.height;
 
@@ -426,33 +425,17 @@ class GameScene extends Phaser.Scene {
 
     generateNextOrbit() {
 
-        const difficultyRatio = Math.min(
-            this.score / GAME_CONFIG.MAX_DIFFICULTY_SCORE,
-            1
-        );
+        const difficultyRatio = Math.min(this.score / GAME_CONFIG.MAX_DIFFICULTY_SCORE, 1);
 
         return {
 
-            x: Phaser.Math.Between(
-                GAME_CONFIG.ORBIT_MIN_X,
-                this.scale.width - GAME_CONFIG.ORBIT_MIN_X
-            ),
+            x: Phaser.Math.Between(GAME_CONFIG.ORBIT_MIN_X, this.scale.width - GAME_CONFIG.ORBIT_MIN_X),
 
-            y: this.currentOrbit.y - Phaser.Math.Between(
-                GAME_CONFIG.ORBIT_VERTICAL_MIN,
-                GAME_CONFIG.ORBIT_VERTICAL_MAX
-            ),
+            y: this.currentOrbit.y - Phaser.Math.Between(GAME_CONFIG.ORBIT_VERTICAL_MIN, GAME_CONFIG.ORBIT_VERTICAL_MAX),
 
-            radius: Phaser.Math.Between(
-                GAME_CONFIG.ORBIT_RADIUS_MIN,
-                GAME_CONFIG.ORBIT_RADIUS_MAX -
-                (GAME_CONFIG.ORBIT_RADIUS_DIFFICULTY_REDUCTION * difficultyRatio)
-            ),
+            radius: Phaser.Math.Between(GAME_CONFIG.ORBIT_RADIUS_MIN, GAME_CONFIG.ORBIT_RADIUS_MAX - (GAME_CONFIG.ORBIT_RADIUS_DIFFICULTY_REDUCTION * difficultyRatio)),
 
-            rotationSpeed: (Math.random() > 0.5 ? 1 : -1) * (
-                GAME_CONFIG.BASE_ORBIT_ROTATION_SPEED +
-                (GAME_CONFIG.ORBIT_ROTATION_SPEED_INCREMENT * difficultyRatio)
-            )
+            rotationSpeed: (Math.random() > 0.5 ? 1 : -1) * (GAME_CONFIG.BASE_ORBIT_ROTATION_SPEED + (GAME_CONFIG.ORBIT_ROTATION_SPEED_INCREMENT * difficultyRatio))
         };
     }
 
